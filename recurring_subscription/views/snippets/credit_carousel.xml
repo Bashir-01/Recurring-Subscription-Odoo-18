@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="credit_snippet_carousel" name="Subscription Course Snippet">
+            <section class="oe_structure container latest-credits-snippet">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="text-center py-5">
+                            <div id="latest_carousel">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+    </template>
+
+
+    <template id="subscription_carousel_snippet_group" inherit_id="website.snippets"
+              name="Credits Carousel Snippet">
+        <xpath expr="//snippets[@id='snippet_groups']" position="inside">
+            <t t-snippet="recurring_subscription.credit_snippet_carousel"
+               />
+        </xpath>
+    </template>
+</odoo>

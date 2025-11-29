@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="subscription_template_highlight" name="Subscription Highlight">
+        <section class="subscription_section">
+            <div class="container">
+                <div class="alert alert-info">
+                    <h4>Your Category Highlight Tab snippet will be displayed here...
+                        Please save to view the snippet
+                    </h4>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="subscription_highlight_snippet" inherit_id="website.snippets"
+              name="Subscription Highlight Snippet">
+        <xpath expr="//snippets[@id='snippet_groups']" position="inside">
+            <t t-snippet="recurring_subscription.subscription_template_highlight"
+               />
+        </xpath>
+    </template>
+
+</odoo>

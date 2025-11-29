@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!--   Main Menu -->
+    <menuitem id="recurring_subscription_menu_root" name="Recurring Subscription" sequence="2"/>
+    <!--   Submenu Subscriptions -->
+    <menuitem id="recurring_subscription_menu" name="Subscriptions" parent="recurring_subscription_menu_root"
+              sequence="2" action="recurring_subscription_action"/>
+    <!--Submenu Subscription Credits    -->
+    <menuitem id="recurring_subscription_credit_menu" name="Subscription Credits"
+              parent="recurring_subscription_menu_root" sequence="3" action="recurring_subscription_credit_action"/>
+    <!--Submenu Billing Schedule    -->
+    <menuitem id="recurring_subscription_billing_schedule_menu" name="Billing Schedule"
+              parent="recurring_subscription_menu_root" sequence="3"
+              action="recurring_subscription_billing_schedule_action"/>
+    <!--Submenu Reporting    -->
+    <menuitem id="recurring_subscription_reporting_menu" name="Reporting"
+              parent="recurring_subscription_menu_root" sequence="4"/>
+    <!--Submenu Subscription Report -->
+    <menuitem id="recurring_subscription_subscription_report_menu" name="Subscription Report"
+              parent="recurring_subscription_reporting_menu" sequence="5"
+              action="action_subscription_report_wizard"/>
+    <!--Submenu Subscription Report -->
+    <menuitem id="recurring_subscription_subscription_credit_report_menu" name="Credit Report"
+              parent="recurring_subscription_reporting_menu" sequence="6"
+              action="action_subscription_credit_report_wizard"/>
+</odoo>

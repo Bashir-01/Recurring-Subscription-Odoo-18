@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+   <template id="report_subscription" >
+       <t t-call="web.html_container">
+               <t t-call="web.external_layout">
+                   <div class="page">
+                       <div class="oe_structure"/>
+                       <div class="text-center">
+                           <h2 class="fw-bold fs-1">Subscription Report</h2>
+                       </div>
+                       <table class="mb-5 mt-2 table-borderless">
+                           <tr>
+                               <td>
+                                   Print Date: <span t-esc="datetime.datetime.now().strftime('%Y-%m-%d %H:%M')"/>
+                               </td>
+                               <td/>
+                           </tr>
+                           <t t-if="data['filter'] == 'daily'">
+                            <tr>
+                               <td>
+                                   Date: <span t-esc="data['today']"/>
+                               </td>
+                            </tr>
+                           </t>
+                           <t t-if="data['filter'] == 'weekly'">
+                            <tr>
+                               <td>
+                                   Date From: <span t-esc="data['start']"/>
+                               </td>
+                            </tr>
+                               <tr>
+                               <td>
+                                   Date To: <span t-esc="data['today']"/>
+                               </td>
+                            </tr>
+                           </t>
+                           <t t-if="data['filter'] == 'monthly'">
+                            <tr>
+                               <td>
+                                   Month: <span t-esc="data['month']"/>
+                               </td>
+                            </tr>
+                           </t>
+                           <t t-if="data['filter'] == 'yearly'">
+                            <tr>
+                               <td>
+                                   Year: <span t-esc="data['year']"/>
+                               </td>
+                            </tr>
+                           </t>
+                           <t t-if="data['filter'] == 'custom'">
+                               <t t-if="data['date_from']">
+                                    <tr>
+                                       <td>
+                                           Date From: <span t-esc="data['date_from']"/>
+                                       </td>
+                                    </tr>
+                                </t>
+                               <t t-if="data['date_to']">
+                                    <tr>
+                                       <td>
+                                           Date To: <span t-esc="data['date_to']"/>
+                                       </td>
+                                    </tr>
+                                </t>
+                           </t>
+                       </table>
+                       <t t-foreach="data['records']" t-as="subscription">
+                           <p class="fs-4">
+                               <span t-esc="subscription_index + 1"/>
+                                )
+                               <span t-esc="subscription['subscription_name']"/>
+                           </p>
+                           <div class="table-responsive">
+                                <table class="table table-condensed table-bordered"
+                                       style="border-spacing:10px; font-size: 18px">
+                                        <thead>
+                                            <tr style="background-color:rgb(138, 138, 92)">
+                                                <th>Customer</th>
+                                                <th>Product</th>
+                                                <th>Amount</th>
+                                                <th>Total Credit</th>
+                                                <th>State</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <td>
+                                                <span t-esc="subscription['customer']"/>
+                                            </td>
+                                            <td>
+                                                <span t-esc="subscription['product']['en_US']"/>
+                                            </td>
+                                            <td>
+                                                <span t-esc="subscription['recurring_amount']"/>
+                                            </td>
+                                            <td>
+                                                <span t-esc="subscription['total']"/>
+                                            </td>
+                                            <td>
+                                                <span t-esc="subscription['state']"/>
+                                            </td>
+                                        </tbody>
+
+                                </table>
+                               <t t-if="subscription['terms']">
+                                   <section class="mt-4 mb-2">
+                                                <h4 class="">Terms &amp; Conditions</h4>
+                                                <hr class="mt-0 mb-1"/>
+                                                <em t-raw="subscription['terms']"/>
+                                    </section>
+                               </t>
+                           </div>
+                       </t>
+                   </div>
+               </t>
+       </t>
+   </template>
+</odoo>

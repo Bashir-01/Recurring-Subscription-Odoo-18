@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+   <data>
+      <record id="recurring_subscription_product" model="product.product">
+         <field name="name">Subscription Product</field>
+         <field name="type">service</field>
+         <field name="default_code">SUBSCRIPTIONCREDIT</field>
+      </record>
+   </data>
+</odoo>

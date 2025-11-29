@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+     <record model="ir.module.category" id="recurring_subscription_module_management">
+             <field name="name">Recurring Subscription</field>
+             <field name="description">User Access Levels for Recurring Subscription Module</field>
+     </record>
+
+    <record id="recurring_subscription_user_access" model="res.groups">
+            <field name="name">Subscription User</field>
+            <field name="category_id" ref="recurring_subscription_module_management"/>
+    </record>
+
+    <record id="recurring_subscription_manager_access" model="res.groups">
+        <field name="name">Subscription Manager</field>
+        <field name="category_id" ref="recurring_subscription_module_management"/>
+
+    </record>
+
+</odoo>

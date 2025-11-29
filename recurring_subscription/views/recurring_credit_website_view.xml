@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="recurring_credit_template" name="Recurring Credits List">
+        <t t-call="website.layout">
+            <div class="oe_structure">
+                <div class="container">
+                    <h3 class="mt-3 text-center ">RECURRING SUBSCRIPTION CREDITS</h3>
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr style="background-color:rgb(128, 128, 128)">
+                                <th>Recurring Subscription</th>
+                                <th>Customer</th>
+                                <th>Period Date</th>
+                                <th>Credit Amount</th>
+                                <th>Status</th>
+                                <t t-if="request.env.user.has_group('base.group_user')">
+                                    <th/>
+                                </t>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="records" t-as="credit">
+                                <tr class="table-secondary">
+                                        <td>
+                                            <a t-attf-href="/website/recurring_credits/{{ credit.id }}">
+                                                <t t-esc="credit.recurring_subscription_id.name"/>
+                                            </a>
+                                        </td>
+                                    <td>
+                                        <t t-esc="credit.recurring_subscription_id.partner_id.name"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="credit.period_date"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="credit.credit_amount"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="credit.state"/>
+                                    </td>
+                                    <t t-if="request.env.user.has_group('base.group_user')">
+                                        <td>
+                                                <a class="btn btn-secondary edit-credit ms-4" data-bs-toggle="modal"
+                                                   data-bs-target="#credit_temp"
+                                                t-att-data-id="credit.id"
+                                                t-att-data-sub_id="credit.recurring_subscription_id.id"
+                                                t-att-data-period_date="credit.period_date"
+                                                t-att-data-credit_amount="credit.credit_amount"
+                                                >Edit
+                                                </a>
+                                                <a class="btn btn-danger"
+                                                        t-attf-href="/website/credit/delete/{{ credit.id }}">
+                                                    <i class="fa fa-trash-o" aria-hidden="true"></i>
+                                                </a>
+                                        </td>
+                                    </t>
+                                </tr>
+                                <div class="modal fade" id="credit_temp" data-bs-backdrop="static"
+                                     data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel"
+                                     aria-hidden="true">
+                                  <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
+                                      <div class="modal-header">
+                                        <h1 class="modal-title fs-5" id="staticBackdropLabel">Edit Credit</h1>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                aria-label="Close">
+
+                                        </button>
+                                      </div>
+                                      <div class="modal-body">
+                                          <form action="/website/credit/update" method="post">
+                                              <input id="modal-credit_id" type="hidden" name="credit_id"/>
+                                              <div class="row">
+                                                <div class="col">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Recurring Subscription</label>
+                                                        <select id="modal-subscription_id"
+                                                                name="subscription_id" class="form-control link-style"
+                                                            required="required">
+                                                        <t t-foreach="subscriptions" t-as="subscription">
+                                                            <option t-esc="subscription.name"
+                                                                    t-att-value="subscription.id">
+                                                            </option>
+                                                        </t>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Period Date</label>
+                                                        <input id="modal-period_date"  type="date" name="period_date"
+                                                               required="required"
+                                                               class="form-control"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col">
+                                                    <div class="mb-3">
+                                                        <label class="form-label">Credit Amount</label>
+                                                        <input id="modal-credit_amount"  type="number"
+                                                               name="credit_amount" required="required"
+                                                               class="form-control"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                              <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                                    Close
+                                                </button>
+                                                <button type="submit" class="btn btn-primary">Submit</button>
+                                              </div>
+                                        </form>
+                                      </div>
+
+                                    </div>
+                                  </div>
+                                </div>
+                            </t>
+                        </tbody>
+                    </table>
+                    <div class="text-center">
+                        <a class="btn btn-primary my-3" href="/website/credit/form">Create</a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="view_recurring_credit_template" name="View Recurring Credits">
+        <t t-call="website.layout">
+            <div class="oe_structure">
+                <div class="container">
+                    <t t-if="request.env.user.has_group('base.group_user')">
+                        <div class="dropdown">
+                            <button class="btn btn-primary dropdown-toggle mt-3" type="button" id="dropdownMenuButton1"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                            State
+                            </button>
+                                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                                    <li>
+                                        <a class="dropdown-item"
+                                           t-attf-href="/website/recurring_credits/{{ credit.id }}/pending">
+                                            Pending
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item"
+                                           t-attf-href="/website/recurring_credits/{{ credit.id }}/confirmed">
+                                            Confirmed
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item"
+                                           t-attf-href="/website/recurring_credits/{{ credit.id }}/first_approved">
+                                            First Approved
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item"
+                                           t-attf-href="/website/recurring_credits/{{ credit.id }}/fully_approved">
+                                            Fully Approved
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item"
+                                           t-attf-href="/website/recurring_credits/{{ credit.id }}/rejected">
+                                            Rejected
+                                        </a>
+                                    </li>
+                                </ul>
+                        </div>
+                    </t>
+                    <h3 class="mt-3">
+                        <t t-esc="credit.recurring_subscription_id.name"/>
+                    </h3>
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Period Date</th>
+                                <th>Credit Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                                <tr>
+                                    <td>
+                                        <t t-esc="credit.recurring_subscription_id.partner_id.name"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="credit.period_date"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="credit.credit_amount"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="credit.state"/>
+                                    </td>
+                                </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+    <record id="menu_recurring_credits" model="website.menu">
+        <field name="name">Recurring Credits</field>
+        <field name="url">/website/recurring_credits</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">80</field>
+    </record>
+</odoo>

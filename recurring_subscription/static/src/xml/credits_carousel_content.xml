@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+    <t t-name="recurring_subscription.latest_credits">
+        <section id="dynamic-carousel">
+            <div class="h3 text-light bg-primary bg-gradient rounded-1" style="text-align:center;">LATEST CREDITS</div>
+            <div t-att-id="carousel_id" class="carousel carousel-dark slide container">
+                <div class="carousel-inner">
+                    <t t-foreach="chunkData" t-as="chunk" t-key="chunk_index">
+                        <div t-att-class="chunk_index == 0 ? 'carousel-item active' : 'carousel-item'">
+                            <div class="row g-3 justify-content-center">
+                                <t t-foreach="chunk" t-as="item" t-key="item_index">
+                                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                        <div class="card h-100 shadow-sm">
+                                            <t t-if="item.subscription_image">
+                                                <img class="card-img-top img-fluid"
+                                                     t-attf-src="data:image/png;base64,{{item.subscription_image}}"
+                                                     style="object-fit: cover; height: 200px;"/>
+                                            </t>
+                                            <t t-else="">
+                                                 <img src="recurring_subscription/static/img/default.jpg"
+                                                      class="card-img-top"
+                                                      alt="Default Image"
+                                                      style="object-fit: cover; height: 200px;"/>
+                                            </t>
+                                            <div class="card-body text-center">
+                                                <h6 class="card-title fw-bold"
+                                                    t-esc="item.recurring_subscription_id[1]"/>
+                                                <p class="card-text text-info-emphasis fw-semibold"
+                                                   t-esc="item.product_id[1]"/>
+                                                <p class="card-text text-success fw-semibold"
+                                                   t-esc="'$'+item.credit_amount"/>
+                                                <a
+                                    t-attf-href="/website/recurring_subscriptions/{{item.recurring_subscription_id[0]}}"
+                                                   class="btn  btn-outline-secondary mt-1">
+                                                    See More
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+                 <button class="carousel-control-prev" type="button" t-att-data-bs-target="'#'+carousel_id"
+                    data-bs-slide="prev" style="left: -82px">
+                    <span class="carousel-control-prev-icon border border-primary rounded-circle bg-primary"
+                          aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" t-att-data-bs-target="'#'+carousel_id"
+                        data-bs-slide="next" style="right: -82px" >
+                    <span class="carousel-control-next-icon border border-primary rounded-circle bg-primary"
+                          aria-hidden="true">
+
+                    </span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </section>
+    </t>
+</templates>

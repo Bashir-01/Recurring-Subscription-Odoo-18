@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Subscription Create Form Template -->
+        <template id="subscription_form_template" name="Subscription Form">
+            <t t-call="website.layout">
+                <section class="container py-5">
+                    <div class="row justify-content-center">
+                        <div class="col-md-6 col-lg-8">
+                            <div class="card shadow rounded-3 border-0">
+                                <div class="card-body p-4">
+                                    <h3 class="mb-4 text-center">Create New Recurring Subscription</h3>
+                                    <form class="subscription-form" action="/website/subscription/create" method="post">
+                                        <div class="row">
+                                            <div class="col">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Name</label>
+                                                    <input type="text" name="name" required="required"
+                                                           class="form-control" placeholder="Name"
+                                                           pattern="^[A-Za-z]+ [A-Za-z]+$"/>
+                                                </div>
+                                            </div>
+                                            <div class="col">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Customer</label>
+                                                    <select name="partner_id" class="form-control link-style"
+                                                        required="required">
+                                                        <option value="" disabled="disabled" selected="selected">
+                                                            Select Customer
+                                                        </option>
+                                                        <t t-foreach="partner_id" t-as="partner">
+                                                            <option t-esc="partner.name" t-att-value="partner.id">
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Product</label>
+                                                    <select name="product_id" class="form-control link-style"
+                                                            required="required">
+                                                        <option value="" disabled="disabled" selected="selected">
+                                                            Select Product
+                                                        </option>
+                                                        <t t-foreach="product_id" t-as="product">
+                                                            <option t-esc="product.name" t-att-value="product.id">
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col">
+                                                <div class="mb-3">
+                                                    <label  class="form-label">Date</label>
+                                                    <input id="subscription-date" type="date" name="date"
+                                                           required="required"
+                                                           class="form-control"
+                                                           />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Due Date</label>
+                                                    <input id="due-date" type="date" name="due_date"
+                                                           required="required"
+                                                           class="form-control"/>
+                                                </div>
+                                            </div>
+                                            <div class="col">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Next Billing Date</label>
+                                                    <input type="date" name="next_billing_date" required="required"
+                                                           class="form-control"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Recurring Amount</label>
+                                                    <input type="number" name="recurring_amount" required="required"
+                                                           class="form-control" placeholder="Recurring Amount" min="1"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <div class="text-center">
+                                            <button type="submit" class="btn btn-primary">Submit</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </t>
+        </template>
+    </data>
+</odoo>

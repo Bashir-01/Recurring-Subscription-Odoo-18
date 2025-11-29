@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+<!--  Main Action-->
+    <record id="recurring_subscription_credit_action" model="ir.actions.act_window">
+        <field name="name">Recurring Subscription Credits</field>
+        <field name="res_model">recurring.subscription.credit</field>
+        <field name="view_mode">list,form</field>
+    </record>
+<!--Form View-->
+    <record id="recurring_subscription_credit_view_form" model="ir.ui.view">
+        <field name="name">recurring.subscription.credit.view.form</field>
+        <field name="model">recurring.subscription.credit</field>
+        <field name="arch" type="xml">
+            <form>
+                 <header>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="pending,confirmed,first_approved,fully_approved,rejected"
+                           options="{'clickable': 1}"
+                    />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="recurring_subscription_id"/>
+                            <field name="partner_id"/>
+                            <field name="due_date"/>
+                            <field name="period_date"/>
+                        </group>
+                        <group>
+                            <field name="establishment"/>
+                            <field name="company_id"/>
+                            <field name="credit_amount"/>
+                            <field name="currency_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <!--    List View-->
+    <record id="recurring_subscription_credit_view_list" model="ir.ui.view">
+        <field name="name">recurring.subscription.credit.view.list</field>
+        <field name="model">recurring.subscription.credit</field>
+        <field name="arch" type="xml">
+            <list string="Channel">
+                <field name="recurring_subscription_id"/>
+                <field name="partner_id"/>
+                <field name="create_uid"/>
+                <field name="period_date"/>
+                <field name="currency_id" invisible="1" column_invisible="1"/>
+                <field name="credit_amount" sum="Total Credit"/>
+                <field name="state" decoration-success="state == 'fully_approved'" decoration-info="state == 'pending'"
+                       decoration-primary="state == 'confirmed'" decoration-danger="state == 'rejected'"
+                       decoration-warning="state == 'first_approved'" widget="badge"/>
+            </list>
+        </field>
+    </record>
+</odoo>

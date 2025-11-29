@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+<!--    Main Action-->
+    <record id="recurring_subscription_action" model="ir.actions.act_window">
+        <field name="name">Recurring Subscriptions</field>
+        <field name="res_model">recurring.subscription</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <!--    Smart Button Action-->
+    <record id="recurring_subscription_smart_action" model="ir.actions.act_window">
+        <field name="name">Recurring Subscriptions</field>
+        <field name="res_model">recurring.subscription</field>
+        <field name="domain">[('billing_schedule_id', '=', active_id)]</field>
+        <field name="view_mode">list,form</field>
+    </record>
+<!--    Form View-->
+    <record id="recurring_subscription_view_form" model="ir.ui.view">
+        <field name="name">recurring.subscription.view.form</field>
+        <field name="model">recurring.subscription</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" class="oe_highlight" string="Confirm"
+                            invisible="state == 'confirm' or state == 'cancel' or state == 'done'"
+                    groups="recurring_subscription.recurring_subscription_manager_access"/>
+                    groups="recurring_subscription.recurring_subscription_manager_access"/>
+                    <button name="action_done" type="object" string="Done" invisible="state != 'confirm'"
+                    groups="recurring_subscription.recurring_subscription_manager_access"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible=" state != 'done'"
+                    groups="recurring_subscription.recurring_subscription_manager_access"/>
+                    <field name="state" widget="statusbar"  statusbar_visible="draft,confirm,done,cancel"/>
+                </header>
+                <sheet>
+                    <div name="button_box" position="inside">
+                    <button type="object" name="action_smart_invoice" class="oe_stat_button"
+                                icon="fa-money" invisible="invoice_count == 0" string="Invoice">
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Done" bg_color="text-bg-success"
+                    invisible="state != 'done'"></widget>
+                    <field name="product_image" widget="image" class="oe_avatar"/>
+                    <group>
+                        <group>
+                            <div class="oe_title">
+                                <h1 class="mb-32">
+                                    <field name="order"/>
+                                </h1>
+                            </div>
+                        </group>
+                    <group/>
+                        <group>
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="product_id"/>
+                            <field name="date"/>
+                            <field name="due_date"/>
+                            <field name="next_billing_date"/>
+                        </group>
+                        <group>
+                            <field name="establishment"/>
+                            <field name="is_lead"/>
+                            <field name="company_id"/>
+                             <field name="currency_id"/>
+                            <field name="recurring_amount"/>
+                            <field name="billing_schedule_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Subscription Credits">
+                                <field name="recurring_subscription_credit_ids"
+                                >
+                                    <list>
+                                        <field name="period_date"/>
+                                        <field name="currency_id" invisible="1" column_invisible="1"/>
+                                        <field name="credit_amount"/>
+                                    </list>
+                                </field>
+                            <group class="oe_subtotal_footer fs-1">
+                                         <field name="total" class="fs-1 fw-bold"/>
+                            </group>
+                        </page>
+                        <page string="Description">
+                                <field name="description" placeholder="Type any description"/>
+                        </page>
+                        <page string="Terms and Conditions">
+                                <field name="terms_and_conditions" placeholder="Enter Terms and Conditions"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+<!--    List View-->
+    <record id="recurring_subscription_view_list" model="ir.ui.view">
+        <field name="name">recurring.subscription.view.list</field>
+        <field name="model">recurring.subscription</field>
+        <field name="arch" type="xml">
+            <list string="Channel">
+                <field name="order"/>
+                <field name="establishment" optional="hide"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="create_uid"/>
+                <field name="product_id"/>
+                <field name="date"/>
+                <field name="due_date"/>
+                <field name="currency_id" invisible="1" column_invisible="1"/>
+                <field name="recurring_amount"/>
+                <field name="state"
+                       decoration-success="state == 'done'" decoration-info="state == 'draft'"
+                       decoration-primary="state == 'confirm'" decoration-danger="state == 'cancel'"
+                       widget="badge"
+                />
+            </list>
+        </field>
+    </record>
+<!--    Search View-->
+    <record id="recurring_subscription_view_search" model="ir.ui.view">
+        <field name="name">recurring.subscription.view.search</field>
+        <field name="model">recurring.subscription</field>
+        <field name="arch" type="xml">
+            <search string="name">
+                <field name="name"/>
+                <field name="order"/>
+                <field name="product_id"/>
+                <field name="establishment"/>
+                <filter string="Running" name="available" domain="[('state', 'in', ['draft','confirm'])]"/>
+                <group expand="1" string="Group By">
+                    <filter string="Establishment ID" name="establishment" context="{'group_by':'establishment'}"/>
+                    <filter string="Product" name="product" context="{'group_by':'product_id'}"/>
+                    <filter string="Customer" name="customer" context="{'group_by':'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--Subscription tab content template-->
+<templates xml:space="preserve">
+    <t t-name="dynamic_snippet.subscription_data">
+        <section class="subscription_section">
+            <div class="container">
+                <h3 class="section_heading mt-3 text-center">Top Subscriptions</h3>
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <t t-foreach="result.subscriptions" t-as="subscription" t-key="subscription.id">
+                      <div class="col">
+                        <div class="card h-100">
+                          <t t-if="subscription.product_image">
+                            <img t-att-src="'data:image/png;base64,' + subscription.product_image" class="card-img-top"
+                               t-att-alt="subscription.name" loading="lazy"/>
+                          </t>
+                          <t t-else="">
+                              <img src="recurring_subscription/static/img/default.jpg"
+                                   class="card-img-top" alt="Default Image" loading="lazy"/>
+                          </t>
+                          <div class="card-body">
+                            <h5 class="card-title">
+                                <t t-esc="subscription.name"/>
+                            </h5>
+                          </div>
+                        </div>
+                      </div>
+                    </t>
+                </div>
+            </div>
+        </section>
+    </t>
+</templates>
